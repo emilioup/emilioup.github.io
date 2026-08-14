@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Aérea Nigrán — vídeo y fotografía aérea para personas, alojamientos y empresas en Nigrán y las Rías Baixas." />
+  <title>Aérea Nigrán — Tu historia, vista desde el aire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #10201f;
+      --muted: #637170;
+      --paper: #f5f7f4;
+      --white: #ffffff;
+      --sea: #0f7772;
+      --sea-dark: #0a4b49;
+      --mist: #e5efeb;
+      --line: rgba(16, 32, 31, .12);
+      --radius: 26px;
+      --shadow: 0 22px 70px rgba(18, 50, 47, .13);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: 'DM Sans', sans-serif; line-height: 1.55; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin: auto; }
+    .nav { position: absolute; inset: 0 0 auto; z-index: 2; color: #fff; padding: 22px 0; }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.03em; }
+    .brand-mark { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.36); }
+    .brand-mark::before { content: '✦'; font-size: 18px; }
+    .brand small { display: block; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; opacity: .72; font-weight: 600; }
+    .brand span { font-size: 20px; }
+    .nav-links { display: flex; gap: 29px; align-items: center; font-size: 14px; }
+    .nav-links a:not(.nav-button) { opacity: .84; }
+    .nav-links a:hover { opacity: 1; }
+    .nav-button, .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; padding: 13px 20px; font-weight: 700; font-size: 14px; transition: .2s ease; }
+    .nav-button { color: var(--ink); background: #fff; }
+    .button { background: var(--sea); color: #fff; }
+    .button:hover, .nav-button:hover { transform: translateY(-2px); box-shadow: 0 9px 20px rgba(0,0,0,.14); }
+    .hero { min-height: 760px; display: flex; align-items: center; color: #fff; position: relative; overflow: hidden; background: linear-gradient(90deg, rgba(4,26,27,.78), rgba(4,26,27,.23)), url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=88') center/cover; }
+    .hero::after { content: ''; position: absolute; inset: auto 0 0; height: 180px; background: linear-gradient(transparent, var(--paper)); }
+    .hero-content { position: relative; z-index: 1; max-width: 680px; padding-top: 74px; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: 12px; font-weight: 700; color: #b4ddd4; margin-bottom: 22px; }
+    h1, h2, h3 { font-family: 'Manrope', sans-serif; line-height: 1.04; letter-spacing: -.055em; margin: 0; }
+    h1 { font-size: clamp(48px, 7vw, 88px); max-width: 760px; }
+    .hero p { font-size: clamp(17px, 2vw, 20px); max-width: 520px; color: rgba(255,255,255,.82); margin: 26px 0 33px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero .button { background: #c9eee3; color: var(--sea-dark); }
+    .ghost { display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; padding: 13px 20px; font-weight: 700; font-size: 14px; }
+    section { padding: 110px 0; }
+    .intro { display: grid; grid-template-columns: .95fr 1.05fr; gap: 90px; align-items: center; }
+    .kicker { color: var(--sea); text-transform: uppercase; letter-spacing: .16em; font-size: 11px; font-weight: 800; margin-bottom: 18px; }
+    h2 { font-size: clamp(38px, 5vw, 62px); }
+    .intro p, .section-lead { color: var(--muted); font-size: 17px; }
+    .intro p { margin: 25px 0 0; max-width: 500px; }
+    .intro-card { border-radius: var(--radius); padding: 42px; background: var(--sea-dark); color: #fff; min-height: 320px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .intro-card::after { content: '✦'; position: absolute; right: 24px; top: 4px; font-size: 170px; color: rgba(255,255,255,.08); }
+    .intro-card strong { font: 800 76px/1 'Manrope'; letter-spacing: -.08em; }
+    .intro-card span { color: #b9dbd3; max-width: 230px; font-size: 14px; }
+    .services { background: #eaf1ed; }
+    .section-head { display: flex; justify-content: space-between; gap: 30px; align-items: end; margin-bottom: 48px; }
+    .section-head > div { max-width: 600px; }
+    .section-head .section-lead { max-width: 340px; margin: 0; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .service { background: var(--white); border: 1px solid rgba(16,32,31,.07); border-radius: 20px; padding: 28px; min-height: 218px; display: flex; flex-direction: column; justify-content: space-between; transition: .2s ease; }
+    .service:hover { transform: translateY(-5px); box-shadow: 0 18px 35px rgba(18,50,47,.1); }
+    .service-icon { font-size: 24px; color: var(--sea); }
+    .service h3 { font-size: 22px; margin: 26px 0 9px; letter-spacing: -.04em; }
+    .service p { margin: 0; color: var(--muted); font-size: 14px; }
+    .portfolio { padding-bottom: 60px; }
+    .portfolio-grid { display: grid; grid-template-columns: 1.2fr .8fr .8fr; grid-template-rows: 250px 250px; gap: 14px; }
+    .shot { border-radius: 18px; overflow: hidden; position: relative; background-size: cover; background-position: center; min-height: 180px; }
+    .shot:first-child { grid-row: span 2; background-image: linear-gradient(0deg, rgba(0,0,0,.58), transparent 60%), url('https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=85'); }
+    .shot:nth-child(2) { background-image: linear-gradient(0deg, rgba(0,0,0,.45), transparent 70%), url('https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=85'); }
+    .shot:nth-child(3) { background-image: linear-gradient(0deg, rgba(0,0,0,.45), transparent 70%), url('https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=900&q=85'); }
+    .shot:nth-child(4) { background-image: linear-gradient(0deg, rgba(0,0,0,.45), transparent 70%), url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=85'); }
+    .shot:nth-child(5) { background-image: linear-gradient(0deg, rgba(0,0,0,.45), transparent 70%), url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=85'); }
+    .shot-label { position: absolute; bottom: 18px; left: 20px; color: #fff; font-weight: 700; font-size: 14px; }
+    .note { margin-top: 15px; color: var(--muted); font-size: 12px; }
+    .cta { padding: 45px 0 105px; }
+    .cta-box { background: var(--sea-dark); border-radius: var(--radius); padding: 60px; color: #fff; display: flex; justify-content: space-between; align-items: end; gap: 40px; }
+    .cta-box h2 { max-width: 620px; }
+    .cta-box p { color: #b9dbd3; max-width: 450px; margin: 20px 0 0; }
+    footer { padding: 28px 0 36px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 28px, 600px); }
+      .nav-links a:not(.nav-button) { display: none; }
+      .hero { min-height: 680px; }
+      .intro, .service-grid { grid-template-columns: 1fr; gap: 24px; }
+      section { padding: 78px 0; }
+      .intro { gap: 42px; }
+      .section-head, .cta-box, .footer-inner { display: block; }
+      .section-head .section-lead { margin-top: 16px; }
+      .portfolio-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 160px 160px; }
+      .shot:first-child { grid-column: span 2; grid-row: auto; }
+      .cta-box { padding: 38px 27px; }
+      .cta-box .button { margin-top: 28px; }
+      footer .footer-inner > * + * { margin-top: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#inicio" aria-label="Aérea Nigrán, inicio"><div class="brand-mark"></div><div><small>Vídeo & fotografía aérea</small><span>Aérea Nigrán</span></div></a>
+      <nav class="nav-links" aria-label="Navegación principal"><a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#contacto" class="nav-button">Hablemos <span>↗</span></a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio"><div class="wrap hero-content"><div class="eyebrow">Nigrán · Rías Baixas</div><h1>Tu historia, vista desde el aire.</h1><p>Vídeo y fotografía aérea para viviendas, negocios, eventos y paisajes que merecen una mirada diferente.</p><div class="hero-actions"><a class="button" href="#contacto">Solicitar presupuesto <span>↗</span></a><a class="ghost" href="#trabajos">Ver trabajos</a></div></div></section>
+
+    <section><div class="wrap intro"><div><div class="kicker">Una perspectiva distinta</div><h2>Lo que haces merece verse bien.</h2><p>En Aérea Nigrán creamos imágenes limpias, cuidadas y con intención. Para enseñar una casa, contar la esencia de un negocio o guardar un momento para siempre.</p></div><div class="intro-card"><strong>360°</strong><span>Una forma más amplia de contar lo que te importa.</span></div></div></section>
+
+    <section class="services" id="servicios"><div class="wrap"><div class="section-head"><div><div class="kicker">Servicios</div><h2>Imágenes que hacen despegar tus ideas.</h2></div><p class="section-lead">Soluciones sencillas para particulares, profesionales y empresas.</p></div><div class="service-grid">
+      <article class="service"><div class="service-icon">⌂</div><div><h3>Inmobiliaria</h3><p>Presenta viviendas, terrenos y alojamientos con una visión completa y atractiva.</p></div></article>
+      <article class="service"><div class="service-icon">◌</div><div><h3>Empresas y negocios</h3><p>Da a conocer tu espacio, tu equipo o tu forma de trabajar con contenido profesional.</p></div></article>
+      <article class="service"><div class="service-icon">✦</div><div><h3>Eventos</h3><p>Conserva la energía de una celebración, una boda o un encuentro especial.</p></div></article>
+      <article class="service"><div class="service-icon">⌁</div><div><h3>Turismo y paisaje</h3><p>Descubre Nigrán y las Rías Baixas desde un ángulo que invita a quedarse.</p></div></article>
+      <article class="service"><div class="service-icon">▣</div><div><h3>Redes sociales</h3><p>Clips verticales y piezas ágiles pensadas para captar atención desde el primer segundo.</p></div></article>
+      <article class="service"><div class="service-icon">◒</div><div><h3>Foto aérea</h3><p>Imágenes nítidas y con composición para web, campañas, cartelería o recuerdo.</p></div></article>
+    </div></div></section>
+
+    <section class="portfolio" id="trabajos"><div class="wrap"><div class="section-head"><div><div class="kicker">Portfolio</div><h2>Una muestra de lo que podemos crear.</h2></div><p class="section-lead">Próximamente, tus propios proyectos ocuparán este espacio.</p></div><div class="portfolio-grid"><div class="shot"><span class="shot-label">Paisajes · Rías Baixas</span></div><div class="shot"><span class="shot-label">Arquitectura</span></div><div class="shot"><span class="shot-label">Turismo</span></div><div class="shot"><span class="shot-label">Espacios</span></div><div class="shot"><span class="shot-label">Momentos</span></div></div><p class="note">Imágenes de muestra para esta primera versión.</p></div></section>
+
+    <section class="cta" id="contacto"><div class="wrap"><div class="cta-box"><div><div class="kicker">¿Tienes una idea?</div><h2>Cuéntamela. Le damos una nueva perspectiva.</h2><p>Escríbeme y hablamos de tu proyecto, la localización y el resultado que te gustaría conseguir.</p></div><a class="button" href="mailto:hola@aereanigran.es">Contactar <span>↗</span></a></div></div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><div>© 2026 Aérea Nigrán</div><div>Nigrán · Pontevedra · Galicia</div><div><a href="mailto:hola@aereanigran.es">hola@aereanigran.es</a></div></div></footer>
+</body>
+</html>
